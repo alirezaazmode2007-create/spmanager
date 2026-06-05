@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Sepehr | جمع‌آوری اطلاعات پذیرنده</title>
+
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Sepehr">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Sepehr">
+
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23667eea'/><text y='.75em' x='50' text-anchor='middle' font-size='60'>📞</text></svg>">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23667eea'/><text y='.75em' x='50' text-anchor='middle' font-size='60'>📞</text></svg>">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tahoma', 'Segoe UI', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 15px;
+            padding-bottom: 30px;
+        }
+
+        @supports (padding-top: env(safe-area-inset-top)) {
+            body {
+                padding-top: calc(15px + env(safe-area-inset-top));
+            }
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            padding: 20px 0 15px 0;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            font-size: 24px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.05);
+            background: rgba(255,255,255,0.3);
+        }
+
+        .install-banner {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 15px;
+            z-index: 999;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.2);
+            animation: slideUp 0.3s ease;
+            text-align: center;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .install-banner.show {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        .install-banner .install-icon {
+            font-size: 40px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .install-banner h3 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .install-banner p {
+            color: #7f8c8d;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .install-btns {
+            display: flex;
+            gap: 10px;
+        }
+
+        .install-btns button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+            font-family: 'Tahoma', 'Arial', sans-serif;
+        }
+
+        .btn-install {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-later {
+            background: #ecf0f1;
+            color: #2c3e50;
+        }
+
+        body.dark .install-banner {
+            background: #1e2a3e;
+        }
+
+        body.dark .install-banner h3 {
+            color: #fff;
+        }
+
+        body.dark .btn-later {
+            background: #0f3460;
+            color: #fff;
+        }
+
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 20px;
+            margin-bottom: 18px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .card h2 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 14px;
+            font-size: 14px;
+            font-family: 'Tahoma', 'Arial', sans-serif;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102,126,234,0.2);
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 14px;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            font-family: 'Tahoma', 'Arial', sans-serif;
+            transition: 0.1s;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-green { background: #27ae60; }
+        .btn-blue { background: #2980b9; }
+        .btn-red { background: #e74c3c; }
+
+        .counter {
+            background: white;
+            text-align: center;
+            padding: 14px;
+            border-radius: 28px;
+            margin: 15px 0;
+            font-weight: bold;
+            color: #2c3e50;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .table-box {
+            background: white;
+            border-radius: 28px;
+            overflow: auto;
+            max-height: 420px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            padding: 14px 5px;
+            position: sticky;
+            top: 0;
+            font-weight: bold;
+        }
+
+        td {
+            padding: 12px 5px;
+            text-align: center;
+            border-bottom: 1px solid #ecf0f1;
+            word-break: break-word;
+        }
+
+        .empty-row td {
+            padding: 35px;
+            color: #95a5a6;
+            text-align: center;
+        }
+
+        .alert {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 12px 24px;
+            border-radius: 40px;
+            color: white;
+            font-weight: bold;
+            z-index: 1100;
+            animation: slideDown 0.3s ease;
+            font-size: 14px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            max-width: 90%;
+            text-align: center;
+        }
+
+        .alert-success { background: #27ae60; }
+        .alert-error { background: #e74c3c; }
+
+        @keyframes slideDown {
+            from { top: -80px; opacity: 0; }
+            to { top: 20px; opacity: 1; }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            z-index: 1200;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-box {
+            background: white;
+            padding: 28px;
+            border-radius: 32px;
+            text-align: center;
+            max-width: 320px;
+            width: 85%;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.3);
+        }
+
+        .modal-box h3 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .modal-btns {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .modal-btns button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        body.dark {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+
+        body.dark .card,
+        body.dark .counter,
+        body.dark .table-box,
+        body.dark .modal-box {
+            background: #1e2a3e;
+            color: #f1f5f9;
+        }
+
+        body.dark .form-group label {
+            color: #cbd5e1;
+        }
+
+        body.dark .form-group input {
+            background: #0f172a;
+            border-color: #334155;
+            color: #f1f5f9;
+        }
+
+        body.dark .form-group input:focus {
+            border-color: #818cf8;
+        }
+
+        body.dark td {
+            border-color: #334155;
+            color: #cbd5e1;
+        }
+
+        body.dark th {
+            background: #0f3460;
+        }
+
+        body.dark .empty-row td {
+            color: #64748b;
+        }
+
+        .footer {
+            text-align: center;
+            color: rgba(255,255,255,0.8);
+            padding: 20px;
+            font-size: 11px;
+        }
+
+        @media (max-width: 550px) {
+            .theme-toggle {
+                top: 12px;
+                left: 12px;
+                width: 44px;
+                height: 44px;
+                font-size: 22px;
+            }
+            .header {
+                padding-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>Sepehr</h1>
+            <p>جمع‌آوری اطلاعات پذیرنده</p>
+        </div>
+
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="تغییر تم">🌙</button>
+
+        <div class="install-banner" id="installBanner">
+            <span class="install-icon">📞</span>
+            <h3>نصب اپلیکیشن Sepehr</h3>
+            <p>دسترسی سریع و آفلاین، نصب روی گوشی!</p>
+            <div class="install-btns">
+                <button class="btn-install" onclick="installApp()">📲 نصب روی گوشی</button>
+                <button class="btn-later" onclick="hideInstallBanner()">بعداً</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>➕ ثبت اطلاعات پذیرنده جدید</h2>
+
+            <div class="form-group">
+                <label>👤 نام و نام خانوادگی پذیرنده</label>
+                <input type="text" id="name" placeholder="نام و نام خانوادگی">
+            </div>
+
+            <div class="form-group">
+                <label>📱 شماره موبایل پذیرنده</label>
+                <input type="tel" id="mobile" placeholder="شماره موبایل">
+            </div>
+
+            <div class="form-group">
+                <label>☎️ تلفن ثابت</label>
+                <input type="tel" id="phone" placeholder="شماره تلفن ثابت">
+            </div>
+
+            <div class="form-group">
+                <label>👥 نام رابط</label>
+                <input type="text" id="contactName" placeholder="نام شخص رابط">
+            </div>
+
+            <div class="form-group">
+                <label>📞 شماره رابط</label>
+                <input type="tel" id="contactPhone" placeholder="شماره تماس رابط">
+            </div>
+
+            <div class="form-group">
+                <label>💻 شماره پایانه</label>
+                <input type="text" id="terminal" placeholder="شماره پایانه">
+            </div>
+
+            <div class="form-group">
+                <label>📍 آدرس کامل</label>
+                <input type="text" id="address" placeholder="آدرس دقیق محل پذیرنده">
+            </div>
+
+            <div class="buttons">
+                <button class="btn btn-green" onclick="addContact()">➕ افزودن</button>
+                <button class="btn btn-blue" onclick="exportToExcel()">📊 خروجی Excel</button>
+                <button class="btn btn-red" onclick="clearAll()">🗑️ حذف همه</button>
+            </div>
+        </div>
+
+        <div class="counter" id="counter">
+            📊 تعداد کل: 0 پذیرنده | 💾 ذخیره شده در Sepehr
+        </div>
+
+        <div class="table-box">
+            <table>
+                <thead>
+                    <tr>
+                        <th>نام</th>
+                        <th>موبایل</th>
+                        <th>تلفن</th>
+                        <th>نام رابط</th>
+                        <th>شماره رابط</th>
+                        <th>پایانه</th>
+                        <th>آدرس</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <tr class="empty-row">
+                        <td colspan="7">📋 هیچ پذیرنده‌ای ثبت نشده است</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="footer">
+            <div>Sepehr v2.0</div>
+            <div>📞 سامانه جمع‌آوری اطلاعات پذیرنده</div>
+        </div>
+    </div>
+
+    <div class="modal" id="confirmModal">
+        <div class="modal-box">
+            <h3>⚠️ تأیید حذف</h3>
+            <p id="modalText"></p>
+            <div class="modal-btns">
+                <button style="background:#e74c3c" onclick="confirmClear()">بله، حذف کن</button>
+                <button style="background:#2980b9" onclick="closeModal()">انصراف</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="alertBox"></div>
+
+    <script>
+        let deferredPrompt;
+        let installBannerShown = false;
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            if (!installBannerShown && !isAppInstalled()) {
+                setTimeout(() => {
+                    document.getElementById('installBanner').classList.add('show');
+                    installBannerShown = true;
+                }, 2000);
+            }
+        });
+
+        window.addEventListener('appinstalled', () => {
+            hideInstallBanner();
+            showAlert('✅ اپلیکیشن Sepehr با موفقیت نصب شد!', 'success');
+            localStorage.setItem('sepehr_installed', 'true');
+        });
+
+        function isAppInstalled() {
+            if (localStorage.getItem('sepehr_installed') === 'true') return true;
+            if (window.matchMedia('(display-mode: standalone)').matches) {
+                localStorage.setItem('sepehr_installed', 'true');
+                return true;
+            }
+            return false;
+        }
+
+        function installApp() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        localStorage.setItem('sepehr_installed', 'true');
+                    }
+                    deferredPrompt = null;
+                });
+            } else {
+                const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+                if (isIOS) {
+                    showAlert('📲 نصب روی iOS: دکمه Share → Add to Home Screen', 'success');
+                } else {
+                    showAlert('📲 از منوی مرورگر گزینه Install app را بزنید', 'success');
+                }
+            }
+            hideInstallBanner();
+        }
+
+        function hideInstallBanner() {
+            document.getElementById('installBanner').classList.remove('show');
+            localStorage.setItem('sepehr_banner_dismissed', 'true');
+        }
+
+        let contacts = [];
+
+        function loadContacts() {
+            let saved = localStorage.getItem('sepehr_contacts');
+            if (saved) {
+                try { contacts = JSON.parse(saved); } catch(e) { contacts = []; }
+            }
+            updateTable();
+        }
+
+        function saveContacts() {
+            localStorage.setItem('sepehr_contacts', JSON.stringify(contacts));
+        }
+
+        function addContact() {
+            let name = document.getElementById('name').value.trim();
+            let mobile = document.getElementById('mobile').value.trim();
+            let phone = document.getElementById('phone').value.trim();
+            let contactName = document.getElementById('contactName').value.trim();
+            let contactPhone = document.getElementById('contactPhone').value.trim();
+            let terminal = document.getElementById('terminal').value.trim();
+            let address = document.getElementById('address').value.trim();
+
+            if (!name && !mobile && !phone && !contactName && !contactPhone && !terminal && !address) {
+                showAlert('⚠️ لطفاً حداقل یک فیلد را پر کنید!', 'error');
+                return;
+            }
+
+            contacts.push({
+                'نام و نام خانوادگی': name || '-',
+                'شماره موبایل': mobile || '-',
+                'تلفن ثابت': phone || '-',
+                'نام رابط': contactName || '-',
+                'شماره رابط': contactPhone || '-',
+                'پایانه': terminal || '-',
+                'آدرس': address || '-'
+            });
+
+            saveContacts();
+            updateTable();
+            clearForm();
+            showAlert(`✅ پذیرنده با موفقیت ثبت شد! (${contacts.length} نفر)`, 'success');
+        }
+
+        function clearForm() {
+            document.getElementById('name').value = '';
+            document.getElementById('mobile').value = '';
+            document.getElementById('phone').value = '';
+            document.getElementById('contactName').value = '';
+            document.getElementById('contactPhone').value = '';
+            document.getElementById('terminal').value = '';
+            document.getElementById('address').value = '';
+            document.getElementById('name').focus();
+        }
+
+        function updateTable() {
+            let tbody = document.getElementById('tableBody');
+            let counterSpan = document.getElementById('counter');
+
+            if (contacts.length === 0) {
+                tbody.innerHTML = '<tr class="empty-row"><td colspan="7">📋 هیچ پذیرنده‌ای ثبت نشده است</td></tr>';
+            } else {
+                let html = '';
+                for (let c of contacts) {
+                    html += `<tr>
+                        <td>${escapeHtml(c['نام و نام خانوادگی'])}</td>
+                        <td>${escapeHtml(c['شماره موبایل'])}</td>
+                        <td>${escapeHtml(c['تلفن ثابت'])}</td>
+                        <td>${escapeHtml(c['نام رابط'])}</td>
+                        <td>${escapeHtml(c['شماره رابط'])}</td>
+                        <td>${escapeHtml(c['پایانه'])}</td>
+                        <td>${escapeHtml(c['آدرس'])}</td>
+                    </tr>`;
+                }
+                tbody.innerHTML = html;
+            }
+            counterSpan.innerHTML = `📊 تعداد کل: ${contacts.length} پذیرنده | 💾 ذخیره شده در Sepehr`;
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        // خروجی CSV (بدون خطای فرمت اکسل - بهترین گزینه)
+        function exportToExcel() {
+            if (contacts.length === 0) {
+                showAlert('⚠️ هیچ اطلاعاتی برای خروجی وجود ندارد!', 'error');
+                return;
+            }
+
+            // ستون‌ها با شماره رابط اضافه شد
+            const headers = ['نام و نام خانوادگی', 'شماره موبایل', 'تلفن ثابت', 'نام رابط', 'شماره رابط', 'پایانه', 'آدرس'];
+
+            // ساخت ردیف‌های CSV
+            let rows = [];
+            rows.push(headers.join(','));
+
+            for (let c of contacts) {
+                let row = [
+                    formatCsvValue(c['نام و نام خانوادگی']),
+                    formatCsvValue(c['شماره موبایل']),
+                    formatCsvValue(c['تلفن ثابت']),
+                    formatCsvValue(c['نام رابط']),
+                    formatCsvValue(c['شماره رابط']),
+                    formatCsvValue(c['پایانه']),
+                    formatCsvValue(c['آدرس'])
+                ];
+                rows.push(row.join(','));
+            }
+
+            let csvContent = rows.join('\n');
+
+            // اضافه کردن BOM برای پشتیبانی از فارسی
+            let blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
+
+            let now = new Date();
+            let ts = now.getFullYear() +
+                ('0' + (now.getMonth()+1)).slice(-2) +
+                ('0' + now.getDate()).slice(-2) + '_' +
+                ('0' + now.getHours()).slice(-2) +
+                ('0' + now.getMinutes()).slice(-2);
+
+            let link = document.createElement('a');
+            let url = URL.createObjectURL(blob);
+            link.href = url;
+            link.setAttribute('download', `Sepehr_${ts}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            showAlert(`✅ فایل CSV با موفقیت دانلود شد! (${contacts.length} پذیرنده)`, 'success');
+        }
+
+        // فرمت کردن مقادیر برای CSV (مدیریت ویرگول و دابل کوتیشن)
+        function formatCsvValue(value) {
+            if (value === undefined || value === null) value = '-';
+            value = String(value);
+            // اگر داخل مقدار ویرگول یا دابل کوتیشن یا خط جدید بود، کل مقدار رو در دابل کوتیشن قرار بده
+            if (value.includes(',') || value.includes('"') || value.includes('\n') || value.includes('\r')) {
+                // دابل کوتیشن‌های داخل متن رو با دو تا دابل کوتیشن جایگزین کن
+                value = value.replace(/"/g, '""');
+                return `"${value}"`;
+            }
+            return value;
+        }
+
+        function clearAll() {
+            if (contacts.length === 0) {
+                showAlert('⚠️ لیست خالی است!', 'error');
+                return;
+            }
+            document.getElementById('modalText').innerHTML = `${contacts.length} پذیرنده حذف خواهند شد!<br>⚠️ این عملیات قابل بازگشت نیست.`;
+            document.getElementById('confirmModal').classList.add('show');
+        }
+
+        function confirmClear() {
+            contacts = [];
+            saveContacts();
+            updateTable();
+            closeModal();
+            showAlert('✅ همه اطلاعات با موفقیت حذف شد!', 'success');
+        }
+
+        function closeModal() {
+            document.getElementById('confirmModal').classList.remove('show');
+        }
+
+        function toggleTheme() {
+            let body = document.body;
+            let btn = document.querySelector('.theme-toggle');
+            if (body.classList.contains('dark')) {
+                body.classList.remove('dark');
+                btn.textContent = '🌙';
+                localStorage.setItem('sepehr_theme', 'light');
+            } else {
+                body.classList.add('dark');
+                btn.textContent = '☀️';
+                localStorage.setItem('sepehr_theme', 'dark');
+            }
+        }
+
+        function loadTheme() {
+            if (localStorage.getItem('sepehr_theme') === 'dark') {
+                document.body.classList.add('dark');
+                document.querySelector('.theme-toggle').textContent = '☀️';
+            } else {
+                document.querySelector('.theme-toggle').textContent = '🌙';
+            }
+        }
+
+        function showAlert(msg, type) {
+            let box = document.getElementById('alertBox');
+            let div = document.createElement('div');
+            div.className = `alert alert-${type}`;
+            div.textContent = msg;
+            box.appendChild(div);
+            setTimeout(() => {
+                div.style.opacity = '0';
+                div.style.transition = 'opacity 0.3s';
+                setTimeout(() => div.remove(), 350);
+            }, 3000);
+        }
+
+        window.onload = () => {
+            loadTheme();
+            loadContacts();
+
+            if (localStorage.getItem('sepehr_banner_dismissed') === 'true') {
+                installBannerShown = true;
+            }
+
+            document.getElementById('confirmModal').addEventListener('click', function(e) {
+                if (e.target === this) closeModal();
+            });
+
+            document.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' && e.target.tagName === 'INPUT') {
+                    e.preventDefault();
+                    addContact();
+                }
+            });
+        };
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('data:application/javascript,self.addEventListener("fetch",function(e){})')
+                    .catch(() => console.log('Service Worker not supported'));
+            });
+        }
+    </script>
+</body>
+</html>
